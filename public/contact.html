@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - Digital Bursary Application</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: url('https://images.unsplash.com/photo-1464983953574-0892a716854b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed; 
+            background-size: cover; 
+            margin: 0; 
+            padding: 0; 
+        }
+        .container { max-width: 900px; max-height:fit-content; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
+        h2 { text-align: center; color: black; }
+        label { display: block; margin-top: 15px; color:black ;font-size: 30px; }
+        input, textarea { width: 100%; padding: 25px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;font-size: 28pxssssssss; }
+        button { margin-top: 20px; width: 100%; padding: 12px; background: #0078d7; color: #fff; border: none; border-radius: 4px; font-size: 28px; cursor: pointer;}
+        button:hover { background: #005fa3; }
+        .info { margin-top: 30px; font-size: 28px; color: black;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Contact Us</h2>
+        <form action="#" method="post">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Email must include @ symbol and domain(e.g email@example.com)" required>
+
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit"><b>Send Message</b></button>
+        </form>
+        <div class="info">
+            <p><strong>Email us @:</strong> support@digitalbursaryapp.com</p>
+            <p><strong>Phone:</strong> +254705745688</p>
+            <p><strong>Address:</strong> 123 Bursary Lane, City, Country</p>
+        </div>
+        <div style="margin-top: 20px; text-align: center;">
+            <a href="welcome-page.html" style="color: #0078d7; font-size: 20px; text-decoration: underline;">&larr; Back to Welcome Page</a>
+        </div>
+    </div>
+</body>
+</html>

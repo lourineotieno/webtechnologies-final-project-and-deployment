@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+    background: url('https://images.unsplash.com/photo-1464983953574-0892a716854b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 24px;
+    text-align: center;
+    background-size: cover;
+    color: black;
+    min-height: 100vh;
+    display: inline;
+    align-items: center;
+    justify-content: center;
+    }
+        .login-container {
+            background-color: rgb(119, 126, 218);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(88, 67, 116, 0.1);
+            width: 600px;
+            margin: auto;
+            height: 150vh;
+        } 
+        button{
+            background-color: blue;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 25px;
+            margin-top: 10px;  
+        } 
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+           box-sizing: border-box;
+            font-size: 25px;
+        } 
+    </style>
+</head>
+<body>
+        <h1>Register</h1>
+        <p>Please fill in the form below to create an account.</p>
+        <div class="login-container">   
+    <h1>Registration Page</h1>
+    <form action="register.php" method="POST" onsubmit="return validatePasswords();">
+        <div class="name">
+            <label for="first_name">First Name:</label><br>
+            <input type="text" id="first_name" name="first_name" required>
+        </div>
+        <div class="name">
+            <label for="last_name">Last Name:</label><br>
+            <input type="text" id="last_name" name="last_name" required>
+        </div>
+ 
+        <div class="gender">
+            <label for="gender">Gender:</label><br>
+            <select id="gender" name="gender" required style="box-sizing:border-box; padding: 10px; width: 100%; border: 1px solid #ddd; border-radius: 4px; font-size: 25px;">
+            <option value="">Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+            </select> 
+        </div>
+        <div class="education-level">
+            <label for="education_level">Level of Education:</label><br>
+            <select id="education_level" name="education_level" required style="box-sizing:border-box; padding: 10px; width: 100%; border: 1px solid #ddd; border-radius: 4px; font-size: 25px;">
+            <option value="">Select Level</option>
+            <option value="secondary">Secondary</option>
+            <option value="tvet">TVET</option>
+            <option value="university">University</option>
+            </select>
+        </div>
+        <div><label for="institution_name"> </label>Institution Name:</label><br>
+        <input type="text" id="institution_name" name="institution_name" required>
+        </div>
+        <div class="courseName" id="courseNameDiv" style="display:none;">
+            <label for="courseName">Course Name:</label><br>
+            <input type="text" id="courseName" name="courseName">
+        </div>
+        <script>
+            document.getElementById('education_level').addEventListener('change', function() {
+                var value = this.value;
+                var courseDiv = document.getElementById('courseNameDiv');
+                var courseInput = document.getElementById('courseName');
+                var nationalIdDiv = document.getElementById('national-id');
+                var nationalIdInput = document.getElementById('national_id');
+                if (value === 'tvet' || value === 'university') {
+                    courseDiv.style.display = 'block';
+                    courseInput.required = true;
+                    nationalIdDiv.style.display = 'block';
+                    nationalIdInput.required = true;
+                } else {
+                    courseDiv.style.display = 'none';
+                    courseInput.required = false;
+                    courseInput.value = '';
+                    nationalIdDiv.style.display = 'none';
+                    nationalIdInput.required = false;
+                    nationalIdInput.value = '';
+                }
+            });
+        </script>
+        <div class="admission-year">
+            <label for="admission_year">Admission Year:</label><br>
+            <input type="text" id="admission_year" name="admission_year" required>
+        </div>
+        <div class="student-id">
+            <label for="student_id">Student ID/Admission Number:</label><br>
+            <input type="text" id="student_id" name="student_id" required>
+        </div>
+        <div class="national-id" id="national-id" style="display: none;">
+            <label for="national_id">National ID:</label><br>
+            <input type="text" id="national_id" name="national_id">
+        </div>
+        <div class="username">
+        <label for="username">Username:</label><br>
+        <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+        <label for="phone">Phone Number:</label><br>
+        <input type="tel" id="phone" name="phone" pattern="^(07|01)[0-9]{8}$" title="Please enter a valid 10-digit phone number starting with 07 or 01." required>
+        </div>
+        <div>
+        <label for="county">County:</label><br>
+        <select id="county" name="county" required style="box-sizing:border-box; padding: 10px; width: 100%; border: 1px solid #ddd; border-radius: 4px; font-size: 25px;">
+            <option value="">Select County</option>
+        </select>
+        </div>
+        <div>
+        <label for="constituency">Constituency:</label><br>
+        <select id="constituency" name="constituency" required style="box-sizing:border-box; padding: 10px; width: 100%; border: 1px solid #ddd; border-radius: 4px; font-size: 25px;">
+            <option value="">Select Constituency</option>
+        </select>
+        </div>
+        <div>
+        <label for="ward">Ward:</label><br>
+        <select id="ward" name="ward" required style="box-sizing:border-box; padding: 10px; width: 100%; border: 1px solid #ddd; border-radius: 4px; font-size: 25px;">
+            <option value="">Select Ward</option>
+        </select>
+        </div>
+        <script>
+        const kenyaData = {
+            "Baringo": {
+                "Baringo Central": ["Kabarnet", "Ewalel/Chapchap", "Tenges", "Sacho", "Kapropita"],
+                "Baringo North": ["Barwessa", "Kabartonjo", "Saimo/Kipsaraman", "Saimo/Soi", "Bartabwa"],
+                "Baringo South": ["Marigat", "Mochongoi", "Iliamat", "Mukutani"],
+                "Eldama Ravine": ["Lembus", "Lembus Kwen", "Ravine", "Mumberes/Maji Mazuri", "Koibatek"],
+                "Mogotio": ["Mogotio", "Emining", "Kisanana"],
+                "Tiaty": ["Tirioko", "Kolowa", "Ribkwo", "Silale", "Loiyamorock", "Tangulbei/Korossi", "Churo/Amaya"]
+            },
+            "Bomet": {
+                "Bomet Central": ["Silibwet Township", "Ndarawetta", "Singorwet", "Chesoen", "Mutarakwa"],
+                "Bomet East": ["Merigi", "Kembu", "Longisa", "Kipreres", "Chemaner"],
+                "Chepalungu": ["Nyangores", "Sigor", "Chebunyo", "Siongiroi", "Olbutyo"],
+                "Konoin": ["Chepchabas", "Kimulot", "Mogogosiek", "Boito", "Embomos"],
+                "Sotik": ["Ndanai/Abosi", "Chemagel", "Kipsonoi", "Apletundo", "Rongena/Manaret"]
+            },
+            "Bungoma": {
+                "Bumula": ["Bumula", "Khasoko", "Kabula", "Kimaeti", "South Bukusu", "West Bukusu", "Siboti"],
+                "Kabuchai": ["Kabuchai/Chwele", "West Nalondo", "Bwake/Luuya", "Mukuyuni"],
+                "Kanduyi": ["Bukembe West", "Bukembe East", "Township", "Khalaba", "Musikoma", "East Sang'alo", "Marakaru/Tuuti", "Mihuu"],
+                "Kimilili": ["Kimilili", "Maeni", "Kamukuywa", "Mbakalo"],
+                "Mt. Elgon": ["Cheptais", "Chesikaki", "Chepyuk", "Kapkateny", "Kaptama", "Elgon"],
+                "Sirisia": ["Namwela", "Malakisi/South Kulisiru", "Lwandanyi"],
+                "Tongaren": ["Milima", "Naitiri/Kabuyefwe", "Mbakalo", "Ndalu/Tabani", "Tongaren", "Soysambu/Mitua"],
+                "Webuye East": ["Mihuu", "Ndivisi", "Maraka"],
+                "Webuye West": ["Misikhu", "Sitikho", "Matulo", "Bokoli"]
+            },
+            "Busia": {
+                "Budalangi": ["Bunyala North", "Bunyala Central", "Bunyala West", "Bunyala South"],
+                "Butula": ["Marachi West", "Kingandole", "Marachi Central", "Marachi East", "Marachi North", "Elugulu"],
+                "Funyula": ["Namboboto Nambuku", "Nangina", "Ageng'a Nanguba", "Bwiri"],
+                "Matayos": ["Bukhayo West", "Mayenje", "Matayos South", "Busibwabo", "Burumba", "Bukhayo East"],
+                "Nambale": ["Bukhayo North/Waltsi", "Bukhayo Central", "Bukhayo East"],
+                "Teso North": ["Malaba Central", "Malaba North", "Angurai South", "Angurai North", "Angurai East"],
+                "Teso South": ["Angorom", "Chakol South", "Chakol North", "Amukura West", "Amukura East", "Amukura Central"]
+            },
+            "Elgeyo Marakwet": {
+                "Keiyo North": ["Emsoo", "Kamariny", "Kapchemutwa", "Tambach"],
+                "Keiyo South": ["Kaptarakwa", "Chepkorio", "Soy South", "Soy North", "Kabiemit", "Metkei"],
+                "Marakwet East": ["Kapyego", "Sambirir", "Endo", "Embobut/Embolot"],
+                "Marakwet West": ["Lelan", "Sengwer", "Cherang'any/Chebororwa", "Moiben/Kuserwo", "Kapsowar", "Arror"]
+            },
+            "Embu": {
+                "Manyatta": ["Ruguru/Ngandori", "Kithimu", "Nginda", "Mbeti North", "Kirimari", "Gaturi South"],
+                "Mbeere North": ["Nthawa", "Muminji", "Evurore"],
+                "Mbeere South": ["Mavuria", "Kiambere", "Makima", "Mbeti South", "Mwea"],
+                "Runyenjes": ["Kyeni North", "Kyeni South", "Central Ward", "Gaturi North"]
+            },
+            "Garissa": {
+                "Balambala": ["Balambala", "Danyere", "Jara Jara", "Saka", "Sankuri"],
+                "Dadaab": ["Dadaab", "Dertu", "Labasigale", "Damajale", "Liboi", "Abakaile"],
+                "Fafi": ["Bura", "Dekaharia", "Jarajila", "Fafi", "Nanighi"],
+                "Garissa Township": ["Waberi", "Galbet", "Township", "Iftin"],
+                "Hulugho": ["Hulugho", "Sangailu", "Ijara", "Masalani"],
+                "Ijara": ["Ijara", "Hulugho", "Sangailu", "Masalani"],
+                "Lagdera": ["Modogashe", "Benane", "Goreale", "Maalimin", "Sabena", "Baraki"]
+            },
+            "Homa Bay": {
+                "Homa Bay Town": ["Homa Bay Central", "Homa Bay Arujo", "Homa Bay West", "Homa Bay East"],
+                "Kabondo Kasipul": ["Kabondo East", "Kabondo West", "Kokwanyo/Kakelo", "Kojwach"],
+                "Karachuonyo": ["West Karachuonyo", "North Karachuonyo", "Central", "Kibiri", "Wang'chieng", "Kendu Bay Town"],
+                "Kasipul": ["West Kasipul", "South Kasipul", "Central Kasipul", "East Kamagak", "West Kamagak"],
+                "Mbita": ["Mfangano Island", "Rusinga Island", "Kasgunga", "Lambwe", "Gembe"],
+                "Ndhiwa": ["Kanyadoto", "Kanyikela", "Kabuoch North", "Kabuoch South/Pala", "Kanyamwa Kologi", "Kanyamwa Kosewe"],
+                "Rangwe": ["Kagan", "Kochia", "Homa Bay East"],
+                "Suba North": ["Mfangano Island", "Rusinga Island", "Kasgunga", "Lambwe", "Gembe"],
+                "Suba South": ["Gwassi South", "Gwassi North", "Kaksingri West", "Ruma-Kaksingri"]
+            },
+            "Isiolo": {
+                "Isiolo North": ["Wabera", "Bulla Pesa", "Chari", "Cherab", "Ngare Mara", "Burat", "Oldonyiro"],
+                "Isiolo South": ["Garbatulla", "Kinna", "Sericho"]
+            },
+            "Kajiado": {
+                "Kajiado Central": ["Purko", "Ildamat", "Dalalekutuk", "Matapato North", "Matapato South"],
+                "Kajiado East": ["Kaputiei North", "Kitengela", "Oloosirkon/Sholinke", "Kenya", "Imaroro"],
+                "Kajiado North": ["Ongata Rongai", "Nkaimurunya", "Oloolua", "Ngong", "Olkeri"],
+                "Kajiado South": ["Entonet/Lenkisim", "Mbirikani/Eselenkei", "Kuku", "Rombo"],
+                "Kajiado West": ["Keekonyokie", "Iloodokilani", "Magadi", "Ewuaso Oonkidong'i", "Mosiro"]
+            },
+            "Kakamega": {
+                "Butere": ["Marama West", "Marama Central", "Marama North", "Marama South"],
+                "Ikolomani": ["Idakho South", "Idakho East", "Idakho North", "Idakho Central"],
+                "Khwisero": ["Kisa North", "Kisa East", "Kisa West", "Kisa Central"],
+                "Lurambi": ["Butsotso East", "Butsotso South", "Butsotso Central", "Sheywe", "Mahiakalo", "Shirere"],
+                "Lugari": ["Lugari", "Lumakanda", "Chekalini", "Chevaywa", "Mautuma"],
+                "Malava": ["West Kabras", "East Kabras", "Butali/Chegulo", "Manda-Shivanga", "Shirugu-Mugai", "South Kabras"],
+                "Matungu": ["Koyonzo", "Kholera", "Khalaba", "Mayoni", "Namamali"],
+                "Mumias East": ["Lusheya/Lubinu", "Malaha/Isongo/Makunga", "East Wanga"],
+                "Mumias West": ["Mumias Central", "Musanda", "Etenje", "Butsotso North"],
+                "Navakholo": ["Ingostse-Mathia", "Shinoyi-Shikomari-Esumeyia", "Bunyala West", "Bunyala East", "Bunyala Central"],
+                "Shinyalu": ["Isukha West", "Isukha South", "Isukha Central", "Isukha North", "Murhanda", "Isukha East"],
+                "Likuyani": ["Likuyani", "Sango", "Kongoni", "Nzoia", "Sinoko"]
+            },
+            "Kericho": {
+                "Ainamoi": ["Ainamoi", "Kapsoit", "Kipchebor", "Kipchimchim", "Kapsaos"],
+                "Belgut": ["Waldai", "Kabianga", "Cheptororiet/Seretut", "Chaik", "Kipreres"],
+                "Bureti": ["Kisiara", "Tebesonik", "Cheboin", "Chemosot", "Kapkatet", "Litein"],
+                "Kipkelion East": ["Londiani", "Kedowa/Kimugul", "Chepseon", "Tendeno/Sorget"],
+                "Kipkelion West": ["Kunyak", "Kamasian", "Kipkelion", "Chilchila"],
+                "Soin/Sigowet": ["Sigowet", "Kaplelartet", "Soliat", "Soin"]
+            },
+            "Kiambu": {
+                "Gatundu North": ["Gituamba", "Gatundu", "Kahuguini", "Chania"],
+                "Gatundu South": ["Kiamwangi", "Kiganjo", "Ndarugu", "Ngenda"],
+                "Githunguri": ["Githunguri", "Githiga", "Ikinu", "Komothai", "Ngewa"],
+                "Juja": ["Murera", "Theta", "Juja", "Witeithie", "Kalimoni"],
+                "Kabete": ["Gitaru", "Muguga", "Nyadhuna", "Kabete", "Uthiru", "Muthua"],
+                "Kiambaa": ["Cianda", "Karuri", "Ndenderu", "Muchatha", "Kihara"],
+                "Kiambu": ["Ting'ang'a", "Ndumberi", "Riabai", "Township"],
+                "Kikuyu": ["Kikuyu", "Karai", "Sigona", "Nachu", "Kinoo"],
+                "Limuru": ["Limuru Central", "Ndeiya", "Bibirioni", "Limuru East", "Mugumo-ini"],
+                "Lari": ["Kamburu", "Kiambaa", "Kinale", "Nyanduma", "Kijabe"],
+                "Ruiru": ["Biashara", "Gitothua", "Gatongora", "Kahawa Sukari", "Kahawa Wendani"],
+                "Thika Town": ["Township", "Kamenu", "Hospital", "Gatuanyaga", "Ngoliba"]
+            },
+            "Kilifi": {
+                "Bahari": ["Mtwapa", "Watamu", "Mnarani", "Tezo", "Sokoni"],
+                "Ganze": ["Ganze", "Bamba", "Jaribuni", "Sokoke"],
+                "Kaloleni": ["Kaloleni", "Mwanamwinga", "Kayafungo", "Mariakani"],
+                "Kilifi North": ["Tezo", "Sokoni", "Kibarani", "Dabaso", "Matsangoni", "Watamu", "Mnarani"],
+                "Kilifi South": ["Junju", "Mwarakaya", "Shimo la Tewa", "Chasimba", "Mtepeni"],
+                "Magarini": ["Magarini", "Gongoni", "Adu", "Garashi", "Marafa", "Sabaki"],
+                "Malindi": ["Jilore", "Kakuyuni", "Ganda", "Malindi Town", "Shella"]
+            },
+            "Kirinyaga": {
+                "Gichugu": ["Kabare", "Baragwi", "Njukiini", "Ngariama"],
+                "Kirinyaga Central": ["Mutira", "Kanyekini", "Kerugoya", "Inoi"],
+                "Kirinyaga East": ["Njukiini", "Ngariama", "Kabare", "Baragwi"],
+                "Kirinyaga West": ["Karumandi", "Kiine", "Ndia", "Mukure"],
+                "Mwea": ["Mutithi", "Kangai", "Thiba", "Wamumu", "Nyangati", "Tebere", "Mwea"]
+            },
+            "Kisii": {
+                "Bobasi": ["Masige East", "Masige West", "Bobasi Central", "Bobasi Chache", "Sameta Mokwerero", "Sameta", "Nyacheki"],
+                "Bomachoge Borabu": ["Magenche", "Borabu Chache", "Boochi Borabu", "Boochi/Tendere"],
+                "Bomachoge Chache": ["Majoge Basi", "Boochi/Tendere", "Bosoti/Sengera"],
+                "Bonchari": ["Riana", "Bomorenda", "Bomariba", "Bogiakumu"],
+                "Kitutu Chache North": ["Monyerero", "Sensi", "Marani", "Kegogi"],
+                "Kitutu Chache South": ["Bogusero", "Bogeka", "Nyakoe", "Kitutu Central", "Nyatieko"],
+                "Nyaribari Chache": ["Birongo", "Ibeno", "Kisii Central", "Keumbu"],
+                "Nyaribari Masaba": ["Masimba", "Gesusu", "Kiamokama"],
+                "South Mugirango": ["Tabaka", "Boikang'a", "Bogetenga", "Borabu Masaba", "Moticho", "Getenga"]
+            },
+            "Kisumu": {
+                "Kisumu Central": ["Railways", "Migosi", "Shaurimoyo Kaloleni", "Market Milimani", "Nyalenda A"],
+                "Kisumu East": ["Kajulu", "Kolwa East", "Manyatta B", "Nyalenda B", "Kolwa Central"],
+                "Kisumu West": ["South West Kisumu", "Central Kisumu", "Kisumu North", "West Kisumu", "North West Kisumu"],
+                "Muhoroni": ["Ombeyi", "Masogo/Nyang'oma", "Chemelil", "Muhoroni/Koru", "Owaga"],
+                "Nyakach": ["South East Nyakach", "West Nyakach", "North Nyakach", "Central Nyakach", "South West Nyakach"],
+                "Nyando": ["Ahero", "Kabonyo/Kanyagwal", "Kobura", "East Kano/Wawidhi", "Awasi/Onjiko"],
+                "Seme": ["West Seme", "Central Seme", "East Seme", "North Seme"]
+            },
+            "Kitui": {
+                "Kitui Central": ["Miambani", "Township", "Kyangwithya East", "Kyangwithya West", "Mulango", "Kisasi"],
+                "Kitui East": ["Zombe/Mwitika", "Nzambani", "Chuluni", "Voo/Kyamatu", "Endau/Malalani", "Mutito/Kaliku", "Ikutha"],
+                "Kitui Rural": ["Kisasi", "Mbitini", "Kwavonza/Yatta", "Kanyangi"],
+                "Kitui South": ["Mutomo", "Ikanga/Kyatune", "Mutha", "Ikutha", "Athi", "Kanziko"],
+                "Kitui West": ["Mutonguni", "Kauwi", "Matinyani", "Kwa Mutonga/Kithumula"],
+                "Mwingi Central": ["Central", "Kivou", "Nguni", "Nuu", "Mui", "Waita"],
+                "Mwingi North": ["Ngomeni", "Kyuso", "Mumoni", "Tseikuru", "Tharaka"],
+                "Mwingi West": ["Kyome/Thaana", "Nguutani", "Migwani", "Kiomo/Kyethani"]
+            },
+            "Kwale": {
+                "Kinango": ["Ndavaya", "Puma", "Kinango", "Chengoni/Samburu", "Mackinnon Road", "Mwavumbo", "Kasemeni"],
+                "Lunga Lunga": ["Dzombo", "Pongwe/Kikoneni", "Mwereni", "Vanga"],
+                "Matuga": ["Tsimba Golini", "Waa", "Tiwi", "Kubo South", "Mkongani"],
+                "Msambweni": ["Gombato Bongwe", "Ukunda", "Kinondo", "Ramisi"]
+            },
+            "Laikipia": {
+                "Laikipia East": ["Ngobit", "Tigithi", "Thingithu", "Nanyuki", "Umande"],
+                "Laikipia North": ["Mukogodo East", "Mukogodo West", "Segera", "Sosian"],
+                "Laikipia West": ["Ol-Moran", "Rumuruti Township", "Githiga", "Marmanet", "Igwamiti", "Salama"]
+            },
+            "Lamu": {
+                "Lamu East": ["Faza", "Kiunga", "Basuba"],
+                "Lamu West": ["Shella", "Mkomani", "Hindi", "Mkunumbi", "Hongwe", "Bahari", "Witu"]
+            },
+            "Machakos": {
+                "Kangundo": ["Kangundo North", "Kangundo Central", "Kangundo East", "Kangundo West"],
+                "Kathiani": ["Mitaboni", "Kathiani Central", "Upper Kaewa/Iveti", "Lower Kaewa/Kaani"],
+                "Machakos Town": ["Kalama", "Mua", "Mutituni", "Machakos Central", "Mumbuni North", "Muvuti/Kiima-Kimwe", "Kola"],
+                "Masinga": ["Kivaa", "Masinga Central", "Ekalakala", "Muthesya", "Ndithini"],
+                "Matungulu": ["Tala", "Matungulu North", "Matungulu East", "Matungulu West", "Kyeleni"],
+                "Mavoko": ["Athi River", "Kinanie", "Muthwani", "Syokimau/Mulolongo"],
+                "Mwala": ["Mbiuni", "Makutano/Mwala", "Masii", "Muthetheni", "Wamunyu", "Kibauni"],
+                "Yatta": ["Ndalani", "Matuu", "Kithimani", "Ikombe", "Katangi", "Masinga Central"]
+            },
+            "Makueni": {
+                "Kaiti": ["Ukia", "Kee", "Kilungu", "Ilima"],
+                "Kibwezi East": ["Masongaleni", "Mtito Andei", "Thange", "Ivingoni/Nzambani"],
+                "Kibwezi West": ["Makindu", "Nguumo", "Kikumbulyu North", "Kikumbulyu South", "Nguu/Masumba", "Emali/Mulala"],
+                "Kilome": ["Kasikeu", "Mukaa", "Kiima Kiu/Kalanzoni"],
+                "Makueni": ["Wote", "Muvau/Kikuumini", "Mavindini", "Kitise/Kithuki", "Kathonzweni", "Nzaui/Kilili/Kalamba"],
+                "Mbooni": ["Tulimani", "Mbooni", "Kithungo/Kitundu", "Kiteta/Kisau", "Waia-Kako", "Kalawa"]
+            },
+            "Mandera": {
+                "Banissa": ["Banissa", "Derkhale", "Guba", "Malkamari", "Morothile"],
+                "Lafey": ["Lafey", "Libehia", "Fino", "Warankara", "Alungu Gof"],
+                "Mandera East": ["Arabia", "Libehia", "Khalalio", "Neboi", "Township"],
+                "Mandera North": ["Ashabito", "Guticha", "Marothile", "Rhamu", "Rhamu Dimtu"],
+                "Mandera South": ["Wargadud", "Kutulo", "Elwak South", "Elwak North", "Shimbir Fatuma"],
+                "Mandera West": ["Takaba South", "Takaba", "Lagsure", "Dandu", "Gither"]
+            },
+            "Marsabit": {
+                "Laisamis": ["Loiyangalani", "Kargi/South Horr", "Korr/Ngurunit", "Laisamis"],
+                "Moyale": ["Butiye", "Sololo", "Heillu/Manyatta", "Golbo", "Uran", "Obbu"],
+                "North Horr": ["Dukana", "Maikona", "Turbi", "North Horr", "Illeret"],
+                "Saku": ["Saku", "Sagante/Jaldesa", "Karare"]
+            },
+            "Meru": {
+                "Buuri": ["Timau", "Kisima", "Kiirua/Naari", "Ruiri/Rwarera", "Kibirichia"],
+                "Igembe Central": ["Akirang'ondu", "Athiru", "Igembe East", "Igembe West", "Njia"],
+                "Igembe North": ["Antubetwe Kiongo", "Antuambui", "Ntunene", "Amwathi", "Athiru Gaiti"],
+                "Igembe South": ["Akachiu", "Athiru", "Igembe South", "Njia", "Kangeta"],
+                "Imenti Central": ["Mwanganthia", "Abothuguchi Central", "Abothuguchi West", "Kiagu"],
+                "Imenti North": ["Municipality", "Ntima East", "Ntima West", "Nyaki East", "Nyaki West"],
+                "Imenti South": ["Mitunguu", "Igoji East", "Igoji West", "Abogeta East", "Abogeta West", "Nkuene", "Kithangari"],
+                "Tigania East": ["Thangatha", "Mikinduri", "Muthara", "Karama", "Kiguchwa"],
+                "Tigania West": ["Athwana", "Akithi", "Kianjai", "Nkomo", "Mbeu"]
+            },
+            "Migori": {
+                "Awendo": ["North Sakwa", "South Sakwa", "West Sakwa", "Central Sakwa"],
+                "Kuria East": ["Gokeharaka/Getambwega", "Ntimaru East", "Ntimaru West", "Nyabasi East", "Nyabasi West"],
+                "Kuria West": ["Bukira East", "Bukira Central/Ikerege", "Isibania", "Makerero", "Masaba", "Tagare"],
+                "Nyatike": ["Kachieng", "Kanyasa", "North Kadem", "Macalder/Kanyarwanda", "Kaler", "Got Kachola", "Muhuru"],
+                "Rongo": ["North Kamagambo", "Central Kamagambo", "East Kamagambo", "South Kamagambo"],
+                "Suna East": ["God Jope", "Kakrao", "Kakelo/Kokwanyo", "Kwa", "Wiga"],
+                "Suna West": ["Wasweta II", "Wasimbete", "Ragana-Oruba", "Wiga"],
+                "Uriri": ["West Kanyamkago", "North Kanyamkago", "Central Kanyamkago", "South Kanyamkago", "East Kanyamkago"]
+            },
+            "Mombasa": {
+                "Changamwe": ["Port Reitz", "Kipevu", "Airport", "Changamwe", "Chaani"],
+                "Jomvu": ["Jomvu Kuu", "Miritini", "Mikindani"],
+                "Kisauni": ["Bamburi", "Junda", "Mjambere", "Mtopanga", "Shanzu"],
+                "Likoni": ["Mtongwe", "Shika Adabu", "Bofu", "Likoni", "Timbwani"],
+                "Mvita": ["Ganjoni", "Majengo", "Tudor", "Tononoka", "Shimanzi/Ganjoni"],
+                "Nyali": ["Frere Town", "Ziwa la Ng'ombe", "Mkomani", "Kongowea", "Kadzandani"]
+            },
+            "Murang'a": {
+                "Gatanga": ["Ithanga", "Kakuzi/Mitubiri", "Mugumo-ini", "Kariara", "Kihumbu-ini"],
+                "Kandara": ["Gaichanjiru", "Muruka", "Kagundu-ini", "Ng'araria", "Ithiru", "Ruchu"],
+                "Kangema": ["Kanyenyaini", "Muguru", "Rwathia"],
+                "Kigumo": ["Kigumo", "Muthithi", "Kinyona", "Kariara", "Kangari"],
+                "Kiharu": ["Wangu", "Mugoiri", "Mbiri", "Township", "Murarandia", "Kimathi"],
+                "Maragua": ["Kimorori/Wempa", "Makuyu", "Kambiti", "Kamahuha", "Ichagaki", "Nginda"],
+                "Mathioya": ["Kiru", "Kamacharia", "Gitugi"]
+            },
+            "Nairobi": {
+                "Dagoretti North": ["Kilimani", "Kawangware", "Gatina", "Kileleshwa", "Kabiro"],
+                "Dagoretti South": ["Mutuini", "Ngando", "Riruta", "Uthiru/Ruthimitu", "Waithaka"],
+                "Embakasi Central": ["Kayole North", "Kayole Central", "Kayole South", "Komarock", "Matopeni/Spring Valley"],
+                "Embakasi East": ["Upper Savannah", "Lower Savannah", "Embakasi", "Utawala", "Mihango"],
+                "Embakasi North": ["Kariobangi North", "Dandora Area I", "Dandora Area II", "Dandora Area III", "Dandora Area IV"],
+                "Embakasi South": ["Imara Daima", "Kwa Njenga", "Kwa Reuben", "Pipeline", "Kware"],
+                "Embakasi West": ["Umoja I", "Umoja II", "Mowlem", "Kariobangi South"],
+                "Kamukunji": ["Pumwani", "Eastleigh North", "Eastleigh South", "Airbase", "California"],
+                "Kasarani": ["Kasarani", "Njiru", "Ruai", "Mwiki", "Clay City"],
+                "Kibra": ["Laini Saba", "Lindi", "Makina", "Woodley/Kenyatta Golf Course", "Sarang'ombe"],
+                "Langata": ["Karen", "Nairobi West", "Mugumo-ini", "South C", "Nyayo Highrise"],
+                "Makadara": ["Maringo/Hamza", "Viwandani", "Harambee", "Makongeni", "Pumwani"],
+                "Mathare": ["Hospital", "Mabatini", "Huruma", "Ngei", "Mlango Kubwa", "Kiamaiko"],
+                "Roysambu": ["Githurai", "Kahawa West", "Zimmerman", "Roysambu", "Kahawa"],
+                "Ruaraka": ["Baba Dogo", "Utalii", "Mathare North", "Lucky Summer", "Korogocho"],
+                "Starehe": ["Nairobi Central", "Ngara", "Pangani", "Ziwani/Kariokor", "Landimawe", "South B"],
+                "Westlands": ["Kangemi", "Kitisuru", "Parklands/Highridge", "Karura", "Mountain View"]
+            },
+            "Nakuru": {
+                "Naivasha": ["Biashara", "Hells Gate", "Lake View", "Mai Mahiu", "Maiella", "Olkaria", "Viwandani"],
+                "Nakuru Town East": ["Flamingo", "Kivumbini", "Menengai", "Nakuru East", "Shabaab"],
+                "Nakuru Town West": ["Barut", "Kaptembwa", "Kapkures", "London", "Rhoda", "Shaabab"],
+                "Bahati": ["Bahati", "Dundori", "Githioro", "Kabatini", "Kiamaina", "Lanet/Umoja"],
+                "Gilgil": ["Elementaita", "Gilgil", "Lake View", "Mbaruk/Eburu", "Murindat", "Mugumo"],
+                "Kuresoi North": ["Kamara", "Kiptororo", "Nyota", "Sirikwa"],
+                "Kuresoi South": ["Amalo", "Keringet", "Kiptagich", "Tinet"],
+                "Molo": ["Elburgon", "Marioshoni", "Molo", "Turi"],
+                "Njoro": ["Kihingo", "Lare", "Mauche", "Mau Narok", "Nessuit", "Njoro"],
+                "Rongai": ["Lemotit", "Menengai West", "Mosop", "Soin", "Solai", "Visoi", "Mugumo"],
+                "Subukia": ["Kabazi", "Subukia", "Waseges"]
+            },
+            "Nandi": {
+                "Aldai": ["Kabwareng", "Kaptumo/Kaboi", "Koyo/Ndurio", "Kemeloi/Maraba", "Kobujoi", "Terik"],
+                "Chesumei": ["Chemundu/Kapng'etuny", "Kosirai", "Lelmokwo/Ngechek", "Kiptuya", "Kiptuiya", "Songhor/Soba"],
+                "Emgwen": ["Chepkumia", "Kapkangani", "Kapsabet", "Kilibwoni"],
+                "Mosop": ["Chepterwai", "Kipkaren", "Kurgung/Surungai", "Lelmokwo/Ngechek", "Ndalat", "Sang'alo/Kebulonik"],
+                "Nandi Hills": ["Chepkunyuk", "Kapchorua", "Kapsimotwo", "Lessos", "Nandi Hills"],
+                "Tinderet": ["Chemelil/Chemase", "Kapsimotwo", "Kipkurere", "Songhor/Soba", "Tindiret"]
+            },
+            "Narok": {
+                "Narok North": ["Olpusimoru", "Olokurto", "Narok Town", "Nkareta", "Olorropil", "Melili"],
+                "Narok East": ["Mosiro", "Ilmotiok", "Keekonyokie", "Suswa"],
+                "Narok South": ["Majimoto/Naroosura", "Ololulung'a", "Melelo", "Loita", "Sogoo", "Sagamian"],
+                "Narok West": ["Ilmotiok", "Mara", "Siana", "Naikarra"],
+                "Emurua Dikirr": ["Ilkerin", "Ololmasani", "Mogondo", "Kapsasian"],
+                "Kilgoris": ["Kilgoris Central", "Keyian", "Angata Barikoi", "Shankoe", "Kimintet", "Lolgorian"]
+            },
+            "Nyamira": {
+                "Borabu": ["Esise", "Mekenene", "Kiabonyoru", "Nyansiongo"],
+                "Kitutu Masaba": ["Gachuba", "Gesima", "Magombo", "Manga", "Kemera", "Rigoma"],
+                "North Mugirango": ["Itibo", "Bomwagamo", "Bokeira", "Magwagwa", "Ekerenyo"],
+                "West Mugirango": ["Nyamaiya", "Bogichora", "Bosamaro", "Bonyamatuta", "Township"]
+            },
+            "Nyandarua": {
+                "Kinangop": ["Engineer", "Gathara", "Kipipiri", "Magumu", "Murungaru", "North Kinangop", "Nyakio"],
+                "Kipipiri": ["Geta", "Githioro", "Kipipiri", "Wanjohi"],
+                "Ndaragwa": ["Kiriita", "Leshau/Pondo", "Ndaragwa Central", "Shamata"],
+                "Ol Kalou": ["Githabai", "Karau", "Kanjuiri Range", "Mirangine", "Rurii"],
+                "Ol Jorok": ["Charagita", "Gathanji", "Gatimu", "Weru"]
+            },
+            "Nyeri": {
+                "Mathira": ["Konyu", "Magutu", "Iriaini", "Kirimukuyu", "Karatina Town", "Ruguru"],
+                "Mukurweini": ["Gikondi", "Rugi", "Mukurwe-ini West", "Mukurwe-ini Central"],
+                "Nyeri Town": ["Kamakwa/Mukaro", "Rware", "Gatitu/Muruguru", "Ruring'u"],
+                "Othaya": ["Chinga", "Iriaini", "Karima", "Mahiga"],
+                "Tetu": ["Dedan Kimathi", "Wamagana", "Aguthi-Gaaki"],
+                "Kieni": ["Gatarakwa", "Thegu River", "Kabaru", "Mwiyogo/Endarasha", "Mweiga", "Naromoru Kiamathaga", "Mugunda", "Gakawa"]
+            },
+            "Samburu": {
+                "Samburu East": ["Waso", "Wamba East", "Wamba West"],
+                "Samburu North": ["El-Barta", "Nachola", "Ndoto", "Nyiro", "Angata Nanyokie"],
+                "Samburu West": ["Lodokejek", "Suguta Marmar", "Maralal", "Loosuk", "Poro"]
+            },
+            "Siaya": {
+                "Alego Usonga": ["Usonga", "West Alego", "Central Alego", "Siaya Township", "North Alego", "South East Alego"],
+                "Bondo": ["West Yimbo", "Central Sakwa", "South Sakwa", "Yimbo East", "West Sakwa", "North Sakwa"],
+                "Gem": ["North Gem", "West Gem", "Central Gem", "Yala Township", "East Gem", "South Gem"],
+                "Rarieda": ["East Asembo", "West Asembo", "North Uyoma", "South Uyoma", "West Uyoma"],
+                "Ugenya": ["East Ugenya", "West Ugenya", "North Ugenya", "Ugunja"],
+                "Ugunja": ["Sidindi", "Sigomere", "Ugunja"]
+            },
+            "Taita Taveta": {
+                "Mwatate": ["Mwatate", "Bura", "Chawia", "Wusi/Kishamba"],
+                "Taveta": ["Chala", "Mahoo", "Bomani"],
+                "Voi": ["Mbololo", "Sagala", "Marungu", "Kaloleni", "Ngolia"],
+                "Wundanyi": ["Wundanyi/Mbale", "Werugha", "Wumingu/Kishushe", "Mwanda/Mgange"]
+            },
+            "Tana River": {
+                "Bura": ["Bangale", "Chewele", "Garsen Central", "Hirimani", "Madogo", "Sala"],
+                "Galole": ["Chewani", "Kinakomba", "Mikinduni", "Wayu"],
+                "Garsen": ["Garsen Central", "Garsen South", "Garsen West", "Kipini East", "Kipini West", "Mikinduni", "Wayu"]
+            },
+            "Tharaka Nithi": {
+                "Chuka/Igambang'ombe": ["Mariani", "Karingani", "Magumoni", "Igambang'ombe"],
+                "Maara": ["Mitheru", "Muthambi", "Mwimbi", "Ganga"],
+                "Tharaka": ["Gatunga", "Mukothima", "Nkondi", "Chiakariga", "Marimanti"]
+            },
+            "Trans Nzoia": {
+                "Cherangany": ["Sinyerere", "Makutano", "Kaplamai", "Motosiet", "Sitatunga", "Cherangany/Suwerwa", "Chepsiro/Kiptoror"],
+                "Endebess": ["Chepchoina", "Endebess", "Matumbei"],
+                "Kwanza": ["Kwanza", "Kapomboi", "Keiyo", "Bidii"],
+                "Saboti": ["Matisi", "Tuwani", "Saboti", "Machewa", "Mbakalo"],
+                "Kiminini": ["Waitaluk", "Kiminini", "Sirende", "Hospital", "Nabiswa"]
+            },
+            "Turkana": {
+                "Turkana Central": ["Kerio Delta", "Kang'atotha", "Kalokol", "Lodwar Township", "Kanamkemer"],
+                "Turkana East": ["Kapedo/Napeitom", "Katilia", "Lokori/Kochodin"],
+                "Turkana North": ["Kaeris", "Lake Zone", "Lapur", "Kaaleng/Kaikor", "Kibish", "Nakalale"],
+                "Turkana South": ["Katilu", "Lobokat", "Kalapata", "Lokichar", "Kaputir", "Kapedo/Napeitom"],
+                "Turkana West": ["Kakuma", "Lopur", "Songot", "Kalobeyei", "Lokichoggio", "Nanaam", "Letea"],
+                "Loima": ["Lokiriama/Lorengippi", "Loima", "Turkwel", "Kotaruk/Lobei"]
+            },
+            "Uasin Gishu": {
+                "Ainabkoi": ["Ainabkoi/Olare", "Kapsoya", "Kaptagat"],
+                "Kapseret": ["Kapseret", "Megun", "Ngeria", "Simat/Kapseret", "Langas"],
+                "Kesses": ["Cheptiret/Kipchamo", "Racecourse", "Tulwet/Chuiyat", "Tarakwa"],
+                "Moiben": ["Karuna/Meibeki", "Kimumu", "Moiben", "Sergoit", "Tembei"],
+                "Soy": ["Kipsomba", "Kuinet/Kapsuswa", "Moi's Bridge", "Seiyo", "Soy", "Ziwa"],
+                "Turbo": ["Huruma", "Kamagut", "Kiplombe", "Kipkenyo", "Tapsagoi", "Turbo"]
+            },
+            "Vihiga": {
+                "Emuhaya": ["North East Bunyore", "Central Bunyore", "West Bunyore"],
+                "Hamisi": ["Shiru", "Gisambai", "Shamakhokho", "Banja", "Muhudu", "Tambua", "Jepkoyai"],
+                "Luanda": ["Luanda Township", "Wemilabi", "Mwibona", "Luanda South", "Emabungo"],
+                "Sabatia": ["Lyaduywa/Izava", "West Sabatia", "Chavakali", "North Maragoli", "Wodanga", "Busali"],
+                "Vihiga": ["Lugaga-Wamuluma", "South Maragoli", "Central Maragoli", "Mungoma", "Mbarembe"]
+            },
+            "Wajir": {
+                "Eldas": ["Elnur/Tula Tula", "Della", "Lakoley South/Basir", "Eldas"],
+                "Tarbaj": ["Elben", "Sarman", "Tarbaj", "Wargadud"],
+                "Wajir East": ["Wagberi", "Township", "Barwago", "Khorof/Harar"],
+                "Wajir North": ["Gurar", "Bute", "Korondille", "Malkagufu", "Batalu", "Danaba", "Godoma"],
+                "Wajir South": ["Benane", "Burder", "Dadaja Bulla", "Habasswein", "Lagboghol South", "Ibrahim Ure", "Diif"],
+                "Wajir West": ["Arbajahan", "Hadado/Athibohol", "Ademasajide", "Ganyure/Wagalla"]
+            },
+            "West Pokot": {
+                "Kapenguria": ["Kapenguria", "Mnagei", "Siyoi", "Riwo", "Endugh", "Sook"],
+                "Kacheliba": ["Suam", "Kodich", "Kasei", "Kapchok", "Kiwawa", "Alale"],
+                "Pokot South": ["Chepareria", "Batei", "Lelan", "Tapach"],
+                "Sigor": ["Sekerr", "Masool", "Lomut", "Weiwei"]
+            }
+        };
+        
+
+        const countySelect = document.getElementById('county');
+        const constituencySelect = document.getElementById('constituency');
+        const wardSelect = document.getElementById('ward');
+
+        function populateCounties() {
+            countySelect.innerHTML = '<option value="">Select County</option>';
+            Object.keys(kenyaData).forEach(county => {
+            const option = document.createElement('option');
+            option.value = county;
+            option.textContent = county;
+            countySelect.appendChild(option);
+            });
+            constituencySelect.innerHTML = '<option value="">Select Constituency</option>';
+            wardSelect.innerHTML = '<option value="">Select Ward</option>';
+        }
+
+        function populateConstituencies() {
+            constituencySelect.innerHTML = '<option value="">Select Constituency</option>';
+            wardSelect.innerHTML = '<option value="">Select Ward</option>';
+            const selectedCounty = countySelect.value;
+            if (selectedCounty && kenyaData[selectedCounty]) {
+            const constituencies = Object.keys(kenyaData[selectedCounty]);
+            if (constituencies.length > 0) {
+                constituencies.forEach(constituency => {
+                const option = document.createElement('option');
+                option.value = constituency;
+                option.textContent = constituency;
+                constituencySelect.appendChild(option);
+                });
+            }
+            }
+        }
+
+        function populateWards() {
+            wardSelect.innerHTML = '<option value="">Select Ward</option>';
+            const selectedCounty = countySelect.value;
+            const selectedConstituency = constituencySelect.value;
+            if (
+            selectedCounty &&
+            selectedConstituency &&
+            kenyaData[selectedCounty] &&
+            kenyaData[selectedCounty][selectedConstituency]
+            ) {
+            kenyaData[selectedCounty][selectedConstituency].forEach(ward => {
+                const option = document.createElement('option');
+                option.value = ward;
+                option.textContent = ward;
+                wardSelect.appendChild(option);
+            });
+            }
+        }
+
+        countySelect.addEventListener('change', function () {
+            populateConstituencies();
+        });
+
+        constituencySelect.addEventListener('change', function () {
+            populateWards();
+        });
+
+        // Initialize on page load
+        populateCounties();
+        </script>
+
+<div class="email">
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email"  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Email must include @ symbol and domain(e.g email@example.com)" required>
+</div>
+<div>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$"
+        title="8+ chars with uppercase, lowercase, number & special char (e.g. Example@123)" required>
+</div>
+<div>
+        <label for="confirm_password">Confirm Password:</label><br>
+        <input type="password" id="confirm_password" name="confirm_password" required>
+</div>
+<div style="margin: 20px 0; text-align: left;">
+    <input type="checkbox" id="terms" name="terms" required style="width: 28px; height: 28px;">
+    <label for="terms" style="font-size: 20px;">
+        <a href="terms.html" target="_blank">I accept Terms and Conditions</a>
+    </label>
+    <span style="color: red; font-size: 18px;" id="terms-error"></span>
+</div>
+<div>
+        <button type="submit" >Register</button>
+        <div>
+            Already have an account?<a href="login.html"><u>login</u></a>
+        </div></div></div>
+    
+
+    </form>
+    <script>
+        function validatePasswords() {
+            var password = document.getElementById('password').value;
+            var confirmPassword = document.getElementById('confirm_password').value;
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return false;
+            }
+            return true;
+        }
+        function register(){
+
+        }
+    </script>
+        </div>
+</body>
+</html>

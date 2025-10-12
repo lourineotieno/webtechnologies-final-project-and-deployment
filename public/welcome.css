@@ -1,0 +1,237 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('https://images.unsplash.com/photo-1464983953574-0892a716854b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed; 
+    background-size: cover;
+    font-size: 20px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  background-color: #2f3336;
+  padding: 10px 20px;
+  color: white;
+  align-items: center;
+  position: relative;
+      
+
+}
+
+.logo-container {
+  background: url('https://cdn.pixabay.com/photo/2017/01/31/13/14/education-2022442_1280.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 60px;
+  height: 100px;
+  color: #1560ac;
+   
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.nav-links li {
+  margin-right: 0;
+  position: relative;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  font-size: 37px;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  background-color: white;
+  top: 100%;
+  left: 0;
+  list-style: none;
+  padding: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  min-width: 150px;
+  z-index: 100;
+}
+
+.dropdown-menu li {
+  margin: 5px 0;
+}
+
+.dropdown-menu a {
+  color: #1d1e1f;
+  text-decoration: none;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  min-height: 100vh;
+  background-image: url("image copy.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero h1 {
+  font-size: 46px;
+  color: #3484d4;
+  font-weight: bolder;
+}
+
+.hero p {
+  font-size: 36px;
+  margin: 20px 0;
+}
+
+.cta-button {
+  padding: 12px 30px;
+  background-color: #003366;
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+}
+.footer {
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  font-size: 36px;
+  background-image: url("image copy.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+}
+.footer p {
+  margin: 0;
+}
+.footer a {
+  color: #3484d4;
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+.footer .social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 10px;
+}
+.footer .social-icons a {
+  color: white;
+  font-size: 34px;
+  text-decoration: none;
+}
+.footer .social-icons a:hover {
+  color: #3484d4;
+}
+.footer .social-icons i {
+  font-size: 36px;
+}
+/* ==========================
+   Responsive Styles
+========================== */
+
+/* Tablets (medium screens) */
+@media (max-width: 1024px) {
+  .nav-links {
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .hero p {
+    font-size: 28px;
+  }
+
+  .cta-button {
+    padding: 10px 20px;
+    font-size: 18px;
+  }
+
+  .footer {
+    font-size: 24px;
+  }
+
+  .footer .social-icons {
+    gap: 30px;
+  }
+}
+
+/* Mobile (small screens) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 10px 0;
+    font-size: 24px;
+  }
+
+  .dropdown-menu {
+    position: static; /* stack inside nav */
+    box-shadow: none;
+    width: 100%;
+    text-align: center;
+  }
+
+  .logo-container {
+    width: 50px;
+    height: 80px;
+  }
+
+  .hero {
+    padding: 50px 15px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero p {
+    font-size: 20px;
+  }
+
+  .cta-button {
+    padding: 8px 15px;
+    font-size: 16px;
+  }
+
+  .footer {
+    font-size: 20px;
+  }
+
+  .footer .social-icons {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

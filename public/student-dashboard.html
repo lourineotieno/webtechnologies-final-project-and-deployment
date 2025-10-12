@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f2f5;
+      background:url('https://images.unsplash.com/photo-1464983953574-0892a7168 54b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+      background-size: cover;
+      font: 40px;
+    }
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background: #004080;
+      color: white;
+      position: fixed;
+      padding: 20px 10px;
+      font-size: 33px;
+    
+    }
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .sidebar a {
+      display: block;
+      color: white;
+      padding: 10px;
+      text-decoration: none;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+    .sidebar a:hover {
+      background-color: #0059b3;
+      
+    }
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+    }
+    .topbar {
+      background: white;
+      padding: 10px 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 35px;
+    }
+    .cards {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      font-size: 29px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+    @media screen and (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .main {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="sidebar">
+  <h2>
+    <a href="student-dashboard.html" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/dashboard.png" alt="Dashboard Icon" style="width:32px; height:32px; vertical-align:middle;">
+      Dashboard
+    </a>
+  </h2>
+
+  <button onclick="checkBursaryStatus()" style="width:100%; font-size:28px; margin-bottom:10px; border:none; background:#0059b3; color:white; border-radius:4px; padding:10px; cursor:pointer;">
+    Check Bursary Availability
+  </button>
+  <div id="bursaryStatusMsg" style="font-size:22px; margin-bottom:10px;"></div>
+  <a href="#" style="display:block; width:100%; font-size:28px; margin-bottom:10px; border:none; background:#0073e6; color:white; border-radius:4px; padding:10px; text-align:center; text-decoration:none; cursor:pointer;">
+    Application Form
+  </a>
+  <a href="#">Apply for Bursary</a>
+  <a href="#">Check Status</a>
+  <a href="#" onclick="logout()">Logout</a>
+</div>
+<script>
+  function checkBursaryStatus() {
+    // Example: Replace with actual logic to fetch student's constituency and bursary status
+    const bursaryOpen = true; // Change to false to test "Closed"
+    const msgDiv = document.getElementById('bursaryStatusMsg');
+    if (bursaryOpen) {
+      msgDiv.textContent = "Bursary applications in your constituency are OPEN.";
+      msgDiv.style.color = "green";
+    } else {
+      msgDiv.textContent = "Bursary applications in your constituency are CLOSED.";
+      msgDiv.style.color = "red";
+    }
+  }
+</script>
+<!-- Move "Check Bursary Availability" and "Application Form" under "Apply for Bursary" as a dropdown -->
+<div class="dropdown"></div>
+  <a href="#" class="dropbtn" onclick="toggleDropdown(event)" style="display:block; width:100%; font-size:28px; margin-bottom:10px; border:none; background:#0073e6; color:white; border-radius:4px; padding:10px; text-align:center; text-decoration:none; cursor:pointer;">
+    Apply for Bursary &#9662;
+  </a>
+  <div class="dropdown-content" style="display:none;">
+    <button onclick="checkBursaryStatus()" style="width:100%; font-size:24px; margin-bottom:10px; border:none; background:#0059b3; color:white; border-radius:4px; padding:10px; cursor:pointer;">
+      Check Bursary Availability
+    </button>
+    <div id="bursaryStatusMsg" style="font-size:20px; margin-bottom:10px;"></div>
+    <a href="#" style="display:block; width:100%; font-size:24px; margin-bottom:10px; border:none; background:#0073e6; color:white; border-radius:4px; padding:10px; text-align:center; text-decoration:none; cursor:pointer;">
+      Application Form
+    </a>
+  </div>
+</div>
+<a href="#">Check Status</a>
+<a href="#" onclick="logout()">Logout</a>
+<script>
+  function toggleDropdown(e) {
+    e.preventDefault();
+    const dropdown = e.target.nextElementSibling;
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+  // Optional: Close dropdown when clicking outside
+  document.addEventListener('click', function(event) {
+    const dropdowns = document.querySelectorAll('.dropdown-content');
+    if (!event.target.matches('.dropbtn')) {
+      dropdowns.forEach(dd => dd.style.display = 'none');
+    }
+  });
+  function checkBursaryStatus() {
+    // Example: Replace with actual logic to fetch student's constituency and bursary status
+    const bursaryOpen = true; // Change to false to test "Closed"
+    const msgDiv = document.getElementById('bursaryStatusMsg');
+    if (bursaryOpen) {
+      msgDiv.textContent = "Bursary applications in your constituency are OPEN.";
+      msgDiv.style.color = "green";
+    } else {
+      msgDiv.textContent = "Bursary applications in your constituency are CLOSED.";
+      msgDiv.style.color = "red";
+    }
+  }
+</script>
+<style>
+  .dropdown {
+    position: relative;
+  }
+  .dropbtn {
+    cursor: pointer;
+  }
+  .dropdown-content {
+    position: static;
+    background: #003366;
+    margin-left: 15px;
+    border-radius: 4px;
+    padding-left: 10px;
+  }
+  .dropdown-content a {
+    font-size: 28px;
+    margin-bottom: 0;
+    padding: 8px 0;
+    display: block;
+  }
+  .dropdown-content a:hover {
+    background: #0059b3;
+  }
+</style>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const photoInput = document.getElementById('photoInput');
+        const profilePhoto = document.getElementById('profilePhoto');
+        photoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    profilePhoto.src = evt.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+</script>
+  <div class="main">
+    <div class="topbar">
+      <div><strong>Welcome, Student</strong></div>
+      <div>
+            <img id="profilePhoto" src="https://via.placeholder.com/100" alt="Profile Photo" style="width:80px; height:120px; border-radius:50%; object-fit:cover; border:2px solid #fff; background:#eee;">
+            <input type="file" id="photoInput" accept="image/*" style="display:block; margin:5px auto 0 auto; width:90px;">
+        </div>
+    </div><div class="cards">
+  <div class="card">
+    <h3>Application Status</h3>
+    <p id="status">Pending Verification</p>
+  </div>
+    <div class="card">
+    <h3>Constituency Bursary</h3>
+    <p id="bursaryStatus">Checking bursary status...</p>
+    <script>
+      // Example: Replace with actual logic to fetch student's constituency and bursary status
+      // For demonstration, we'll use a mock status
+      document.addEventListener('DOMContentLoaded', function() {
+      // Simulate fetching constituency and bursary status
+      const bursaryOpen = true; // Change to false to test "Closed"
+      const bursaryStatus = document.getElementById('bursaryStatus');
+      if (bursaryOpen) {
+        bursaryStatus.textContent = "Bursary applications in your constituency are OPEN.";
+        bursaryStatus.style.color = "green";
+      } else {
+        bursaryStatus.textContent = "Bursary applications in your constituency are CLOSED.";
+        bursaryStatus.style.color = "red";
+      }
+      });
+    </script>
+  </div>
+  <div class="card">
+    <h3>Endorsement Form</h3>
+    <p><a href="#">Download</a> & re-upload</p>
+  </div>
+</div>
+
+  </div>  <script>
+    function logout() {
+      alert("Logging out...");
+      // Redirect to login page
+      window.location.href = "login.html";
+    }
+  </script></body>
+</html>
